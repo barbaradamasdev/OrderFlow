@@ -1,0 +1,423 @@
+{
+    "title": "OrderFlow - Production Monitoring",
+    "description": "OrderFlow observability and incident investigation",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_PqGc1Dwx": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_9gKu3LZS"
+            },
+            "options": {
+                "majorColor": "#22c55e",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Received orders",
+            "type": "splunk.singlevalue"
+        },
+        "viz_RECtJccr": {
+            "dataSources": {
+                "primary": "ds_vRzvJZ3U"
+            },
+            "options": {
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Error distribution",
+            "type": "splunk.bar"
+        },
+        "viz_XmJ4Z4dr": {
+            "dataSources": {
+                "primary": "ds_y6QnFNvq"
+            },
+            "options": {
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendMode": "standard",
+                "legendTruncation": "ellipsisMiddle",
+                "lineWidth": 2,
+                "nullValueDisplay": "gaps",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Events over time",
+            "type": "splunk.line"
+        },
+        "viz_eFVgoK0z": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_uLKTTyF9"
+            },
+            "options": {
+                "majorColor": "#22c55e",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Completed orders",
+            "type": "splunk.singlevalue"
+        },
+        "viz_jbkWsOqy": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ],
+                "majorColorEditorConfig": [
+                    {
+                        "to": 2,
+                        "value": "#118832"
+                    },
+                    {
+                        "from": 2,
+                        "to": 5,
+                        "value": "#CBA700"
+                    },
+                    {
+                        "from": 5,
+                        "value": "#D41F1F"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_IEhDjgIK"
+            },
+            "options": {
+                "majorColor": "> majorValue | rangeValue(majorColorEditorConfig)",
+                "numberPrecision": 2,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unit": "%",
+                "unitPosition": "after"
+            },
+            "title": "Technical failure rate",
+            "type": "splunk.singlevalue"
+        },
+        "viz_zoVo0doJ": {
+            "dataSources": {
+                "primary": "ds_EF3mlVsw"
+            },
+            "options": {
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Payment latency by provider",
+            "type": "splunk.column"
+        }
+    },
+    "dataSources": {
+        "ds_9gKu3LZS": {
+            "name": "Received orders - Single value search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\" event=\"ORDER_RECEIVED\"\n| stats count as totalOrders",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_EF3mlVsw": {
+            "name": "Payment latency by provider search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\" event=\"PAYMENT_APPROVED\"\n| stats\n    avg(durationMs) as average,\n    perc95(durationMs) as p95\n    by provider\n| eval average=round(average, 2)",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_IEhDjgIK": {
+            "name": "Technical failure rate search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\"\n| stats\n    count(eval(event=\"ORDER_RECEIVED\")) as totalOrders,\n    count(eval(event=\"PAYMENT_FAILED\" OR event=\"DATABASE_UNAVAILABLE\")) as failedOrders\n| eval failureRate=if(totalOrders>0, round(failedOrders/totalOrders*100, 2), null())\n| table failureRate",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_uLKTTyF9": {
+            "name": "Completed orders search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\" event=\"ORDER_COMPLETED\"\n| stats count as completedOrders",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_vRzvJZ3U": {
+            "name": "Error distribution search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\" level=\"ERROR\"\n| stats count by event\n| sort - count",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_y6QnFNvq": {
+            "name": "Events over time search",
+            "options": {
+                "query": "index=orderflow environment=\"production-simulation\"\n| timechart span=1h count by level",
+                "queryParameters": {
+                    "earliest": "-24h@h",
+                    "latest": "now",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 960,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_PqGc1Dwx",
+                        "position": {
+                            "h": 250,
+                            "w": 500,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_eFVgoK0z",
+                        "position": {
+                            "h": 250,
+                            "w": 518,
+                            "x": 500,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_jbkWsOqy",
+                        "position": {
+                            "h": 250,
+                            "w": 422,
+                            "x": 1018,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_RECtJccr",
+                        "position": {
+                            "h": 300,
+                            "w": 720,
+                            "x": 0,
+                            "y": 250
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_zoVo0doJ",
+                        "position": {
+                            "h": 300,
+                            "w": 720,
+                            "x": 720,
+                            "y": 250
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_XmJ4Z4dr",
+                        "position": {
+                            "h": 300,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 550
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "New tab",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    },
+    "applicationProperties": {
+        "hideEdit": false,
+        "hideExport": false
+    }
+}
